@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Photo Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <h1>CAMERA PHOTO CONVERTER</h1>
+
+    <section class="panel">
+      <div class="field">
+        <label class="button" for="fileInput">Seleccionar fotos</label>
+        <input id="fileInput" type="file" multiple accept="image/*" webkitdirectory directory />
+      </div>
+
+      <div id="dropZone" class="drop-zone">
+        Arrastra y suelta fotos aquí o haz clic en "Seleccionar fotos"
+      </div>
+
+      <div class="status-row">
+        <span>Fotos seleccionadas:</span>
+        <strong id="selectedCount">0</strong>
+      </div>
+
+      <div class="field">
+        <label for="startNumber">Número inicial:</label>
+        <input id="startNumber" type="number" min="1" value="1" />
+      </div>
+
+      <div class="field field-stack">
+        <label class="button secondary-button" for="referenceInput">Cargar JPG de referencia</label>
+        <input id="referenceInput" type="file" accept=".jpg,.jpeg,image/jpeg" />
+        <p id="referenceStatus" class="helper-text">Opcional. Recomendado si ya tienes un JPG que la cámara sí reconoce.</p>
+      </div>
+
+      <div class="field">
+        <span>Formato:</span>
+        <div class="format-list">
+          <span>640 × 480</span>
+          <span>JPEG Quality 74</span>
+          <span>JPEG Baseline 4:2:0</span>
+        </div>
+      </div>
+
+      <section class="preview-section">
+        <div class="preview-header">
+          <div>
+            <h2>Previsualizador</h2>
+            <p id="previewMeta" class="helper-text">Selecciona una imagen para revisar cómo quedará.</p>
+          </div>
+          <div class="preview-target">Vista final 640 × 480</div>
+        </div>
+
+        <div class="preview-layout">
+          <div class="thumbnail-panel">
+            <div id="thumbnailList" class="thumbnail-list empty-state">
+              Aún no hay fotos seleccionadas
+            </div>
+          </div>
+
+          <div class="preview-panel">
+            <canvas id="previewCanvas" width="640" height="480" aria-label="Previsualización de salida"></canvas>
+
+            <div id="activeControls" class="active-controls" hidden>
+              <div class="active-toolbar">
+                <button id="rotateLeftButton" type="button">Girar -90°</button>
+                <button id="rotateRightButton" type="button">Girar +90°</button>
+              </div>
+
+              <fieldset class="fieldset">
+                <legend>Ajuste de imagen</legend>
+                <label><input type="radio" name="resizeMode" value="fill" checked /> Recortar para llenar 640×480</label>
+                <label><input type="radio" name="resizeMode" value="fit" /> Mantener imagen completa</label>
+                <label><input type="radio" name="resizeMode" value="stretch" /> Expandir para ajustar 640×480</label>
+              </fieldset>
+
+              <p id="activeImageInfo" class="helper-text"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button id="convertButton" class="primary" disabled>CONVERTIR</button>
+        <button id="downloadButton" disabled>DESCARGAR ZIP</button>
+      </div>
+
+      <div class="progress-card">
+        <div id="progressBar" class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="progress-text" id="progressText">0%</div>
+      </div>
+
+      <div class="status-card">
+        <p id="convertedCount">0 fotos convertidas</p>
+        <p id="errorList" class="error-list"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
